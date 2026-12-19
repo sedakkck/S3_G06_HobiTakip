@@ -1,7 +1,9 @@
-from veritabani import VeriTabani
-from seans import Seans
+import customtkinter as ctk
 
-vt = VeriTabani()
-vt.seans_ekle(Seans(1, "2026-12-26", "10:00", 8, "Elif Kaya"))
-print(vt.seanslari_getir())
-print("Dolu sayısı:", vt.dolu_sayisi_getir(1))
+from veritabani import VeriTabani
+from ana_pencere import AnaPencere
+
+if __name__ == "__main__":
+    ctk.set_appearance_mode("light")
+    uygulama = AnaPencere(VeriTabani())
+    uygulama.mainloop()
