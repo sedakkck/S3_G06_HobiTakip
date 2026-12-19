@@ -1,14 +1,10 @@
-from veritabani import VeriTabani
-from atolye import Atolye
+from seans import Seans
 
-vt = VeriTabani()
+s = Seans(1, "2026-12-26", "10:00", 5, "Elif Kaya", dolu_sayisi=3)
+print("Boş yer:", s.bos_yer(), "| Dolu mu:", s.dolu_mu())
 
-# Test 1: normal ekleme
-vt.atolye_ekle(Atolye("Mum Atölyesi", "El Sanatları", "Soya mumu"))
-print(vt.atolyeleri_getir())
-
-# Test 2: boş ad
-try:
-    Atolye("   ", "Resim", "")
-except ValueError as hata:
-    print("Hata yakalandı:", hata)
+for deneme in [0, 2]:
+    try:
+        s.kontenjan = deneme
+    except ValueError as hata:
+        print(deneme, "->", hata)
