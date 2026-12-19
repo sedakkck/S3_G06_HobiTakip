@@ -144,3 +144,22 @@ class VeriTabani:
         self.imlec.execute(sorgu, (katilimci_id,))
         self.baglanti.commit()
 
+    def rezervasyon_ekle(self, r):
+        sorgu = "INSERT INTO rezervasyonlar (seans_id, katilimci_id, tarih, durum) VALUES (?, ?, ?, ?)"
+        self.imlec.execute(sorgu, (r.seans_id, r.katilimci_id, r.tarih, r.durum))
+        self.baglanti.commit()
+
+    def rezervasyonlari_getir(self):
+        sorgu = "SELECT id, seans_id, katilimci_id, tarih, durum FROM rezervasyonlar"
+        self.imlec.execute(sorgu)
+        return self.imlec.fetchall()
+
+    def rezervasyon_guncelle(self, r):
+        sorgu = "UPDATE rezervasyonlar SET seans_id = ?, katilimci_id = ?, tarih = ?, durum = ? WHERE id = ?"
+        self.imlec.execute(sorgu, (r.seans_id, r.katilimci_id, r.tarih, r.durum, r.id))
+        self.baglanti.commit()
+
+    def rezervasyon_sil(self, rezervasyon_id):
+        sorgu = "DELETE FROM rezervasyonlar WHERE id = ?"
+        self.imlec.execute(sorgu, (rezervasyon_id,))
+        self.baglanti.commit()
