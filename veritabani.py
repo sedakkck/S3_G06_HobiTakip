@@ -77,27 +77,24 @@ class VeriTabani:
         self.baglanti.commit()
 
     def atolye_ekle(self, atolye):
-            sorgu = "INSERT INTO atolyeler (ad, kategori, aciklama) VALUES (?, ?, ?)"
-            self.imlec.execute(sorgu, (atolye.ad, atolye.kategori, atolye.aciklama))
-            self.baglanti.commit()
+        sorgu = "INSERT INTO atolyeler (ad, kategori, aciklama) VALUES (?, ?, ?)"
+        self.imlec.execute(sorgu, (atolye.ad, atolye.kategori, atolye.aciklama))
+        self.baglanti.commit()
 
     def atolyeleri_getir(self):
-            sorgu = "SELECT id, ad, kategori, aciklama FROM atolyeler"
-            self.imlec.execute(sorgu)
-            return self.imlec.fetchall()
+        sorgu = "SELECT id, ad, kategori, aciklama FROM atolyeler"
+        self.imlec.execute(sorgu)
+        return self.imlec.fetchall()
 
     def atolye_guncelle(self,atolye):
-            sorgu = "UPDATE atolyeler SET ad = ?, kategori = ?, aciklama = ? WHERE id = ?"
-            self.imlec.execute(sorgu,(atolye.ad, atolye.kategori, atolye.aciklama, atolye.id))
-            self.baglanti.commit()
+        sorgu = "UPDATE atolyeler SET ad = ?, kategori = ?, aciklama = ? WHERE id = ?"
+        self.imlec.execute(sorgu, (atolye.ad, atolye.kategori, atolye.aciklama, atolye.id))
+        self.baglanti.commit()
 
     def atolye_sil(self,atolye_id):
-            sorgu = "DELETE FROM atolyeler WHERE id = ?"
-            self.imlec.execute(sorgu,(atolye_id,))
-            self.baglanti.commit()
-
-    def kapat(self):
-            self.baglanti.close()
+        sorgu = "DELETE FROM atolyeler WHERE id = ?"
+        self.imlec.execute(sorgu, (atolye_id,))
+        self.baglanti.commit()
 
     def seans_ekle(self, seans):
         sorgu = "INSERT INTO seanslar (atolye_id, tarih, saat, kontenjan, egitmen) VALUES (?, ?, ?, ?, ?)"
@@ -124,9 +121,9 @@ class VeriTabani:
         self.imlec.execute(sorgu, (seans_id,))
         return self.imlec.fetchone()[0]
 
-    def katilimci_ekle(self,k):
+    def katilimci_ekle(self,katilimci):
         sorgu = "INSERT INTO katilimcilar (ad, soyad, telefon, eposta) VALUES (?, ?, ?, ?)"
-        self.imlec.execute(sorgu, (k.ad, k.soyad, k.telefon, k.eposta))
+        self.imlec.execute(sorgu, (katilimci.ad, katilimci.soyad, katilimci.telefon, katilimci.eposta))
         self.baglanti.commit()
 
     def katilimcilari_getir(self):
@@ -134,9 +131,9 @@ class VeriTabani:
         self.imlec.execute(sorgu)
         return self.imlec.fetchall()
 
-    def katilimci_guncelle(self, k):
+    def katilimci_guncelle(self, katilimci):
         sorgu = "UPDATE katilimcilar SET ad = ?, soyad = ?, telefon = ?, eposta = ? WHERE id = ?"
-        self.imlec.execute(sorgu, (k.ad, k.soyad, k.telefon, k.eposta, k.id))
+        self.imlec.execute(sorgu, (katilimci.ad, katilimci.soyad, katilimci.telefon, katilimci.eposta, katilimci.id))
         self.baglanti.commit()
 
     def katilimci_sil(self, katilimci_id):
@@ -144,9 +141,9 @@ class VeriTabani:
         self.imlec.execute(sorgu, (katilimci_id,))
         self.baglanti.commit()
 
-    def rezervasyon_ekle(self, r):
+    def rezervasyon_ekle(self, rezervasyon):
         sorgu = "INSERT INTO rezervasyonlar (seans_id, katilimci_id, tarih, durum) VALUES (?, ?, ?, ?)"
-        self.imlec.execute(sorgu, (r.seans_id, r.katilimci_id, r.tarih, r.durum))
+        self.imlec.execute(sorgu, (rezervasyon.seans_id, rezervasyon.katilimci_id, rezervasyon.tarih, rezervasyon.durum))
         self.baglanti.commit()
 
     def rezervasyonlari_getir(self):
@@ -154,9 +151,9 @@ class VeriTabani:
         self.imlec.execute(sorgu)
         return self.imlec.fetchall()
 
-    def rezervasyon_guncelle(self, r):
+    def rezervasyon_guncelle(self, rezervasyon):
         sorgu = "UPDATE rezervasyonlar SET seans_id = ?, katilimci_id = ?, tarih = ?, durum = ? WHERE id = ?"
-        self.imlec.execute(sorgu, (r.seans_id, r.katilimci_id, r.tarih, r.durum, r.id))
+        self.imlec.execute(sorgu, (rezervasyon.seans_id, rezervasyon.katilimci_id, rezervasyon.tarih, rezervasyon.durum, rezervasyon.id))
         self.baglanti.commit()
 
     def rezervasyon_sil(self, rezervasyon_id):
@@ -164,9 +161,9 @@ class VeriTabani:
         self.imlec.execute(sorgu, (rezervasyon_id,))
         self.baglanti.commit()
 
-    def malzeme_ekle(self, m):
+    def malzeme_ekle(self, malzeme):
         sorgu = "INSERT INTO malzemeler (atolye_id, ad, stok, birim, kritik_seviye) VALUES (?, ?, ?, ?, ?)"
-        self.imlec.execute(sorgu, (m.atolye_id, m.ad, m.stok, m.birim, m.kritik_seviye))
+        self.imlec.execute(sorgu, (malzeme.atolye_id, malzeme.ad, malzeme.stok, malzeme.birim, malzeme.kritik_seviye))
         self.baglanti.commit()
 
     def malzemeleri_getir(self):
@@ -174,12 +171,15 @@ class VeriTabani:
         self.imlec.execute(sorgu)
         return self.imlec.fetchall()
 
-    def malzeme_guncelle(self,m):
+    def malzeme_guncelle(self,malzeme):
         sorgu = "UPDATE malzemeler SET atolye_id = ?, ad = ?, stok = ?, birim = ?, kritik_seviye = ? WHERE id = ?"
-        self.imlec.execute(sorgu, (m.atolye_id, m.ad, m.stok, m.birim, m.kritik_seviye, m.id))
+        self.imlec.execute(sorgu, (malzeme.atolye_id, malzeme.ad, malzeme.stok, malzeme.birim, malzeme.kritik_seviye, malzeme.id))
         self.baglanti.commit()
 
     def malzeme_sil(self,malzeme_id):
         sorgu = "DELETE FROM malzemeler WHERE id = ?"
         self.imlec.execute(sorgu, (malzeme_id,))
         self.baglanti.commit()
+
+    def kapat(self):
+        self.baglanti.close()
