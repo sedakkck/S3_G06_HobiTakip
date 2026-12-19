@@ -123,3 +123,24 @@ class VeriTabani:
         sorgu = "SELECT COUNT(*) FROM rezervasyonlar WHERE seans_id  = ? AND durum = 'aktif'"
         self.imlec.execute(sorgu, (seans_id,))
         return self.imlec.fetchone()[0]
+
+    def katilimci_ekle(self,k):
+        sorgu = "INSERT INTO katilimcilar (ad, soyad, telefon, eposta) VALUES (?, ?, ?, ?)"
+        self.imlec.execute(sorgu, (k.ad, k.soyad, k.telefon, k.eposta))
+        self.baglanti.commit()
+
+    def katilimcilari_getir(self):
+        sorgu = "SELECT id, ad, soyad, telefon, eposta FROM katilimcilar"
+        self.imlec.execute(sorgu)
+        return self.imlec.fetchall()
+
+    def katilimci_guncelle(self, k):
+        sorgu = "UPDATE katilimcilar SET ad = ?, soyad = ?, telefon = ?, eposta = ? WHERE id = ?"
+        self.imlec.execute(sorgu, (k.ad, k.soyad, k.telefon, k.eposta, k.id))
+        self.baglanti.commit()
+
+    def katilimci_sil(self, katilimci_id):
+        sorgu = "DELETE FROM katilimcilar WHERE id = ?"
+        self.imlec.execute(sorgu, (katilimci_id,))
+        self.baglanti.commit()
+
