@@ -163,3 +163,23 @@ class VeriTabani:
         sorgu = "DELETE FROM rezervasyonlar WHERE id = ?"
         self.imlec.execute(sorgu, (rezervasyon_id,))
         self.baglanti.commit()
+
+    def malzeme_ekle(self, m):
+        sorgu = "INSERT INTO malzemeler (atolye_id, ad, stok, birim, kritik_seviye) VALUES (?, ?, ?, ?, ?)"
+        self.imlec.execute(sorgu, (m.atolye_id, m.ad, m.stok, m.birim, m.kritik_seviye))
+        self.baglanti.commit()
+
+    def malzemeleri_getir(self):
+        sorgu = "SELECT id, atolye_id, ad, stok, birim, kritik_seviye FROM malzemeler"
+        self.imlec.execute(sorgu)
+        return self.imlec.fetchall()
+
+    def malzeme_guncelle(self,m):
+        sorgu = "UPDATE malzemeler SET atolye_id = ?, ad = ?, stok = ?, birim = ?, kritik_seviye = ? WHERE id = ?"
+        self.imlec.execute(sorgu, (m.atolye_id, m.ad, m.stok, m.birim, m.kritik_seviye, m.id))
+        self.baglanti.commit()
+
+    def malzeme_sil(self,malzeme_id):
+        sorgu = "DELETE FROM malzemeler WHERE id = ?"
+        self.imlec.execute(sorgu, (malzeme_id,))
+        self.baglanti.commit()
