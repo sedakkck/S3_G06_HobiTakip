@@ -1,0 +1,80 @@
+import sqlite3
+
+class VeriTabani:
+    def __init__(self, dosya_adi="hobi_takip.db"):
+        self.baglanti = sqlite3.connect(dosya_adi)
+        self.imlec = self.baglanti.cursor()
+        self.imlec.execute("PRAGMA foreign_keys = ON")
+        self.tablolari_olustur()
+
+    def tablolari_olustur(self):
+        # 1. Atölyeler
+        self.imlec.execute("""
+        CREATE TABLE IF NOT EXISTS atolyeler (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ad TEXT NOT NULL,
+                kategori TEXT NOT NULL,
+                aciklama TEXT
+            )
+            """)
+
+        # 2. Katılımcılar
+        self.imlec.execute("""
+            CREATE TABLE IF NOT EXISTS katilimcilar (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                ad TEXT NOT NULL,
+                soyad TEXT NOT NULL,
+                telefon TEXT NOT NULL,
+                eposta TEXT
+            )
+            """)
+
+        # 3. Seanslar
+        self.imlec.execute("""
+            CREATE TABLE IF NOT EXISTS seanslar (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                atolye_id INTEGER NOT NULL,
+                tarih TEXT NOT NULL,
+                saat TEXT NOT NULL,
+                kontenjan INTEGER NOT NULL CHECK (kontenjan > 
+                0),
+                egitmen TEXT NOT NULL,
+                FOREIGN KEY (atolye_id) REFERENCES 
+            atolyeler(id) ON DELETE CASCADE
+            )
+            """)
+
+        # 4. Rezervasyonlar
+        self.imlec.execute("""
+            CREATE TABLE IF NOT EXISTS rezervasyonlar (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                seans_id INTEGER NOT NULL,
+                katilimci_id INTEGER NOT NULL,
+                tarih TEXT NOT NULL,
+                durum TEXT NOT NULL DEFAULT 'aktif',
+                FOREIGN KEY (seans_id) REFERENCES seanslar(id) 
+            ON DELETE CASCADE,
+                FOREIGN KEY (katilimci_id) REFERENCES 
+            katilimcilar(id) ON DELETE CASCADE,
+                UNIQUE (seans_id, katilimci_id)
+            )
+            """)
+
+        # 5. Malzemeler
+        self.imlec.execute("""
+            CREATE TABLE IF NOT EXISTS malzemeler (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                atolye_id INTEGER NOT NULL,
+                ad TEXT NOT NULL,
+                stok REAL NOT NULL DEFAULT 0 CHECK (stok >= 0),
+                birim TEXT NOT NULL,
+                kritik_seviye REAL NOT NULL DEFAULT 0,
+                FOREIGN KEY (atolye_id) REFERENCES 
+            atolyeler(id) ON DELETE CASCADE
+            )
+            """)
+
+        self.baglanti.commit()
+
+    def kapat(self):
+        self.baglanti.close()
