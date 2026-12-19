@@ -27,3 +27,13 @@ class Malzeme:
         if miktar <= 0:
             raise ValueError("Miktar 0'dan büyük olmalıdır!")
         self.__stok = self.__stok + miktar
+
+    def stok_dus(self, miktar):
+        if miktar <= 0:
+            raise ValueError("Miktar 0'dan büyük olmalıdır!")
+        if miktar > self.__stok:
+            raise ValueError("Yetersiz stok! En fazla " + str(self.__stok) + " düşülebilir.")
+        self.__stok = self.__stok - miktar
+
+    def kritik_mi(self):
+        return self.__stok <= self.kritik_seviye
