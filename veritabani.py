@@ -98,3 +98,28 @@ class VeriTabani:
 
     def kapat(self):
             self.baglanti.close()
+
+    def seans_ekle(self, seans):
+        sorgu = "INSERT INTO seanslar (atolye_id, tarih, saat, kontenjan, egitmen) VALUES (?, ?, ?, ?, ?)"
+        self.imlec.execute(sorgu, (seans.atolye_id, seans.tarih, seans.saat, seans.kontenjan, seans.egitmen))
+        self.baglanti.commit()
+
+    def seanslari_getir(self):
+        sorgu = "SELECT id, atolye_id, tarih, saat, kontenjan, egitmen FROM seanslar"
+        self.imlec.execute(sorgu)
+        return self.imlec.fetchall()
+
+    def seans_guncelle(self,seans):
+        sorgu = "UPDATE seanslar SET atolye_id = ?, tarih = ?, saat = ?, kontenjan = ?, egitmen = ? WHERE id = ?"
+        self.imlec.execute(sorgu, (seans.atolye_id, seans.tarih, seans.saat, seans.kontenjan, seans.egitmen, seans.id))
+        self.baglanti.commit()
+
+    def seans_sil(self,seans_id):
+        sorgu = "DELETE FROM seanslar WHERE id = ?"
+        self.imlec.execute(sorgu, (seans_id,))
+        self.baglanti.commit()
+
+    def dolu_sayisi_getir(self, seans_id):
+        sorgu = "SELECT COUNT(*) FROM rezervasyonlar WHERE seans_id  = ? AND durum = 'aktif'"
+        self.imlec.execute(sorgu, (seans_id,))
+        return self.imlec.fetchone()[0]
