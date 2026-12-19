@@ -20,6 +20,16 @@ class Seans:
             raise ValueError("Kontenjan dolu katılımcı sayısının altında olamaz!")
         self.__kontenjan = deger
 
+    @property
+    def egitmen(self):
+        return self.__egitmen
+
+    @egitmen.setter
+    def egitmen(self, deger):
+        if deger.strip() == "":
+            raise ValueError("Eğitmen adı boş olamaz!")
+        self.__egitmen = deger
+
     def bos_yer(self):
         return self.kontenjan - self.dolu_sayisi
 
