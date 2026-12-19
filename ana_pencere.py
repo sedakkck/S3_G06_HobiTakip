@@ -13,6 +13,8 @@ class AnaPencere(ctk.CTk):
         self.title("Hobi Takip Sistemi")
         self.geometry("1150x800")
         self.minsize(1000, 700)
+        # Pencere tam ekran açılsın (küçük ekranlarda butonlar taşmasın)
+        self.after(0, lambda: self.state("zoomed"))
         self.configure(fg_color=ARKA)
 
         ctk.CTkLabel(self, text="Hobi Takip Sistemi", font=("Segoe UI", 24, "bold"),
