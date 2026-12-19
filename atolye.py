@@ -14,3 +14,6 @@ class Atolye:
         if deger.strip() == "":
             raise ValueError("Atölye adı boş olamaz!")
         self.__ad = deger
+
+    def bilgi(self):
+        return f"{self.ad} ({self.kategori}) - {self.aciklama}"
