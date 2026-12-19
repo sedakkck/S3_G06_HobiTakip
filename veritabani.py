@@ -76,5 +76,25 @@ class VeriTabani:
 
         self.baglanti.commit()
 
+    def atolye_ekle(self, atolye):
+            sorgu = "INSERT INTO atolyeler (ad, kategori, aciklama) VALUES (?, ?, ?)"
+            self.imlec.execute(sorgu, (atolye.ad, atolye.kategori, atolye.aciklama))
+            self.baglanti.commit()
+
+    def atolyeleri_getir(self):
+            sorgu = "SELECT id, ad, kategori, aciklama FROM atolyeler"
+            self.imlec.execute(sorgu)
+            return self.imlec.fetchall()
+
+    def atolye_guncelle(self,atolye):
+            sorgu = "UPDATE atolyeler SET ad = ?, kategori = ?, aciklama = ? WHERE id = ?"
+            self.imlec.execute(sorgu,(atolye.ad, atolye.kategori, atolye.aciklama, atolye.id))
+            self.baglanti.commit()
+
+    def atolye_sil(self,atolye_id):
+            sorgu = "DELETE FROM atolyeler WHERE id = ?"
+            self.imlec.execute(sorgu,(atolye_id,))
+            self.baglanti.commit()
+
     def kapat(self):
-        self.baglanti.close()
+            self.baglanti.close()
