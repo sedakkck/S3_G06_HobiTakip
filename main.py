@@ -1,11 +1,14 @@
 from veritabani import VeriTabani
-
-class DenemeAtolye:
-    def __init__(self):
-        self.ad = "Seramik"
-        self.kategori = "El Sanatları"
-        self.aciklama = "Deneme"
+from atolye import Atolye
 
 vt = VeriTabani()
-vt.atolye_ekle(DenemeAtolye())
+
+# Test 1: normal ekleme
+vt.atolye_ekle(Atolye("Mum Atölyesi", "El Sanatları", "Soya mumu"))
 print(vt.atolyeleri_getir())
+
+# Test 2: boş ad
+try:
+    Atolye("   ", "Resim", "")
+except ValueError as hata:
+    print("Hata yakalandı:", hata)
