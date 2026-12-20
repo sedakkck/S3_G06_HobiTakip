@@ -137,6 +137,18 @@ sorgularında parametreli sorgulama için `?` yer tutucuları
 kullanılmıştır. Tablo yapıları, örnek veriler ve sorgular
 `veritabani.sql` dosyasında bulunmaktadır.
 
+## Teslim Dosyaları
+
+| Dosya | İçerik |
+|---|---|
+| `kod/` | Projenin tüm Python dosyaları, `requirements.txt` ve örnek verili `hobi_takip.db` |
+| `README.md` | Bu dosya |
+| `veritabani.sql` | Tablo oluşturma komutları, örnek veriler ve temel sorgular |
+| `sinif_diyagrami.pdf` | UML sınıf diyagramı (model, veri tabanı ve arayüz sınıfları ile aralarındaki ilişkiler) |
+| `ekran_goruntuleri.pdf` | Uygulamanın üç sekmesi ve iş kuralı uyarılarının ekran görüntüleri |
+| `sunum.pdf` | Proje sunumu (amaç, mimari, veri tabanı, sınıf tasarımı, ekranlar, görev dağılımı) |
+| `commit_gecmisi.pdf` | GitHub commit geçmişinin dökümü |
+
 ## Yapay Zekâ Kullanım Beyanı
 
 **Kullanılan araç:** Claude (Anthropic)
@@ -147,17 +159,18 @@ kullanılmıştır. Tablo yapıları, örnek veriler ve sorgular
 -   **Veri tabanı:** Tablo şemasının, SQL sorgularının sözdiziminin ve
     `veritabani.sql` dosyasının hazırlanmasında Claude'dan
     yararlanılmıştır.
--   **Back-end (OOP sınıfları):** Model sınıflarının kodları grup
-    üyeleri tarafından kendileri yazılmıştır. Claude yalnızca kavramsal
-    danışmanlık, tasarım sürecinde soru-cevap yoluyla fikir alışverişi
-    ve sunum hazırlığı/provası amacıyla kullanılmıştır. Kod üretimi ve
-    hata ayıklama amacıyla kullanılmamıştır.
-    -   **Eylül Belge:** `VeriTabani`, `Atolye` ve `Seans` sınıflarının
-        kodlarını kendisi yazmıştır.
-    -   **Seda Koçak:** `Kisi`, `Katilimci`, `Egitmen` ve `Rezervasyon`
+-   **Back-end (OOP sınıfları):* Model sınıflarında YZ kullanımı üye
+    bazında aşağıda belirtilmiştir.
+    -   *Eylül Belge:* VeriTabani, Atolye ve Seans sınıflarının
+        kodlarını kendisi yazmıştır. Claude yalnızca kavramsal danışma
+        (soru-cevap ile tasarım düşünme) ve sunum provası için
+        kullanılmıştır; kod üretimi ve hata ayıklama için kullanılmamıştır.
+    -   *Seda Koçak:* Kisi, Katilimci, Egitmen ve Rezervasyon
         sınıflarının kodlarını kendisi yazmıştır.
-    -   **Elif Deniz Cihan:** `Malzeme` sınıfının kodunu kendisi
+    -   *Elif Deniz Cihan:* Malzeme sınıfının kodunu kendisi
         yazmıştır.
--   **Dokümantasyon:** README dosyasının ilk taslağı Claude desteğiyle
-    hazırlanmış, grup üyeleri tarafından proje içeriğine uygun şekilde
-    düzenlenmiştir.
+        
+-   **Dokümantasyon ve sunum:** README taslağı, sınıf diyagramı
+    (`sinif_diyagrami.pdf`), ekran görüntüleri PDF'inin düzeni ve sunum
+    görselleri Claude desteğiyle hazırlanmış, grup üyeleri tarafından
+    proje içeriğine uygun şekilde düzenlenmiştir.
